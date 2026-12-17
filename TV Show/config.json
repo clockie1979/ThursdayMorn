@@ -1,0 +1,33 @@
+{
+  "app": {
+    "default_show": "Cheers",
+    "page_title": "Cheers | TV Show Finder",
+    "output_filename": "A seat at the bar.html"
+  },
+  "apis": {
+    "tvmaze_root": "https://api.tvmaze.com",
+    "wikidata_query": "https://query.wikidata.org/sparql",
+    "wikidata_entity_base": "https://www.wikidata.org/wiki/"
+  },
+  "storage": {
+    "last_search_key": "tv-show-finder.last-search",
+    "search_history_key": "tv-show-finder.search-history"
+  },
+  "limits": {
+    "search_history": 5,
+    "suggestion_cast": 5,
+    "suggestions": 6,
+    "wikidata_channels": 20
+  },
+  "ratings": {
+    "low_below": 6,
+    "high_above": 7
+  },
+  "wikidata": {
+    "language": "en",
+    "uk_country_id": "Q145",
+    "imdb_property": "P345",
+    "network_property": "P449",
+    "country_property": "P17"
+  }
+}

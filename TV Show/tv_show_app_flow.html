@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1ea">
+  <title>TV Show Finder - App Flow</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f5f1ea;
+      color: #28221f;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      padding: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid #ded5c9;
+      border-radius: 1rem;
+      background: #fffdf9;
+      box-shadow: 0 1rem 2.5rem rgb(40 34 31 / 8%);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+    }
+
+    p {
+      max-width: 75ch;
+      line-height: 1.6;
+    }
+
+    .diagram-scroll {
+      overflow-x: auto;
+      border: 1px solid #e8dfd3;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      padding: 1rem;
+    }
+
+    pre.mermaid {
+      min-width: 900px;
+      margin: 0;
+      text-align: center;
+    }
+
+    .note {
+      color: #514840;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TV Show Finder app flow</h1>
+    <p>
+      This map shows how the Python generator creates the standalone page and
+      how the browser searches TVmaze, uses Wikidata, and stores recent searches.
+    </p>
+    <div class="diagram-scroll">
+      <pre class="mermaid" role="img" aria-label="Flowchart of the TV Show Finder build and browser runtime">
+flowchart TD
+  subgraph build["Build time - Python"]
+    config["config.json"]
+    generator["create_tv_show_app.py&lt;br/&gt;Load and validate settings"]
+    html["A seat at the bar.html&lt;br/&gt;Standalone page with embedded APP_CONFIG"]
+    logger["tv_show_logging.py"]
+    logFile["logs/tv_show.log&lt;br/&gt;Rotating file: DEBUG+; console: INFO+"]
+    generatorTests["test_create_tv_show_app.py"]
+    loggingTests["test_tv_show_logging.py"]
+
+    config --> generator --> html
+    generator -. "records run and failures" .-> logger
+    generatorTests --> generator
+    loggingTests --> logger
+    logger --> logFile
+  end
+
+  subgraph browser["Browser runtime"]
+    page["Open generated HTML"]
+    init["Read APP_CONFIG&lt;br/&gt;Restore recent searches from localStorage"]
+    start["Search last query or configured default"]
+    action["Submit search, choose recent search,&lt;br/&gt;or click a suggestion"]
+    search["searchShows(query)&lt;br/&gt;Abort prior request; save capped history"]
+    tvSearch["TVmaze search API"]
+    matches{"Any matching shows?"}
+    noMatch["Show no-results or request error"]
+    exact{"Exactly one exact title match?"}
+    choices["Show matching choices"]
+    select["Select a show"]
+    detail["Load selected show"]
+    tvShow["TVmaze show API&lt;br/&gt;Details and embedded cast"]
+    loaded{"Show loaded?"}
+    showError["Show load error"]
+    render["Render show details, cast,&lt;br/&gt;schedule, network, and summary"]
+    rating["Rating display&lt;br/&gt;Below 6: red/down; above 7: green/up;&lt;br/&gt;otherwise neutral"]
+    broadcaster["Look up UK broadcaster"]
+    wikidata["Wikidata SPARQL API"]
+    castCredits["Find suggestions from up to 5 cast members"]
+    tvmazeCredits["TVmaze cast-credit API"]
+    rank["Rank by shared cast;&lt;br/&gt;show up to 6 suggestions"]
+    expand{"Expand a cast profile?"}
+    tvCredits["TVmaze TV credits and&lt;br/&gt;guest-episode counts"]
+    filmIdentity["Match a person by IMDb ID or unique exact-name actor"]
+    filmUnique{"Unique person match?"}
+    filmCredits["Query verified Wikidata film credits"]
+    filmUnverified["Show an error; hide unverified film credits"]
+    creditView["Render other credits&lt;br/&gt;and guest appearance counts"]
+    suggestions["Display show suggestions"]
+    storage[("Browser localStorage&lt;br/&gt;last search + recent searches")]
+  end
+
+  html --> page --> init
+  storage --> init --> start --> search
+  action --> search
+  search --> storage
+  search --> tvSearch --> matches
+  matches -- "No" --> noMatch
+  matches -- "Yes" --> exact
+  exact -- "Yes" --> detail
+  exact -- "No or ambiguous" --> choices --> select --> detail
+  detail --> tvShow --> loaded
+  loaded -- "No" --> showError
+  loaded -- "Yes" --> render
+  render --> rating
+  render --> broadcaster --> wikidata
+  render --> castCredits --> tvmazeCredits --> rank --> suggestions
+  suggestions --> action
+  render --> expand
+  expand -- "Yes" --> tvCredits --> creditView
+  expand -- "Yes" --> filmIdentity --> filmUnique
+  filmUnique -- "Yes" --> filmCredits --> creditView
+  filmUnique -- "No" --> filmUnverified
+      </pre>
+    </div>
+    <p class="note">
+      The diagram uses Mermaid.js from jsDelivr, so an internet connection is
+      needed to render it. If rendering is unavailable, the Mermaid source remains
+      in the page markup.
+    </p>
+    <noscript>
+      <p class="note">JavaScript is required to render the Mermaid diagram.</p>
+    </noscript>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: "strict",
+      theme: "neutral",
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+      },
+    });
+  </script>
+</body>
+</html>

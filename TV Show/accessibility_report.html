@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>WCAG 2.2 Accessibility Test Report | TV Show Finder</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202c38;
+      background: #f3f6f8;
+      line-height: 1.6;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 0;
+    }
+
+    a {
+      color: #075b82;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.15em;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #8a4300;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 1;
+      padding: 0.6rem 0.8rem;
+      color: #fff;
+      background: #15384d;
+      transform: translateY(-180%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    header {
+      padding: 2.5rem max(1.25rem, calc((100% - 70rem) / 2));
+      color: #fff;
+      background: #17364b;
+    }
+
+    header p { max-width: 65ch; }
+
+    main {
+      width: min(100% - 2rem, 70rem);
+      margin: 2rem auto 3rem;
+    }
+
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 0; }
+
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      color: #d7e8f2;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .summary, .finding, .panel {
+      padding: 1.25rem;
+      border: 1px solid #b8c5ce;
+      border-radius: 0.65rem;
+      background: #fff;
+    }
+
+    .summary { border-left: 0.4rem solid #a34a00; }
+    .summary p:last-child, .finding p:last-child { margin-bottom: 0; }
+
+    .findings {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .finding h3 { margin-bottom: 0.45rem; }
+    .finding p { margin: 0.5rem 0; }
+
+    .status {
+      display: inline-block;
+      margin-bottom: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .likely { color: #762c00; background: #fff2e8; }
+    .review { color: #584600; background: #fff8d9; }
+    .checked { color: #14552b; background: #eaf6ed; }
+
+    .evidence {
+      display: grid;
+      grid-template-columns: minmax(9rem, 0.3fr) 1fr;
+      gap: 0.4rem 1rem;
+      margin: 1rem 0 0;
+    }
+
+    .evidence dt { font-weight: 700; }
+    .evidence dd { margin: 0; }
+
+    .refs {
+      margin: 0.6rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .refs li + li { margin-top: 0.25rem; }
+
+    code {
+      padding: 0.08rem 0.28rem;
+      border-radius: 0.2rem;
+      background: #edf1f4;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      padding: 1.25rem max(1.25rem, calc((100% - 70rem) / 2));
+      border-top: 1px solid #b8c5ce;
+      background: #e8eef2;
+    }
+
+    @media (max-width: 36rem) {
+      header { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+      .evidence { grid-template-columns: 1fr; gap: 0; }
+      .evidence dd { margin-bottom: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, footer { padding-left: 0; padding-right: 0; color: #000; background: #fff; }
+      main { width: 100%; margin: 1rem 0; }
+      .summary, .finding, .panel { break-inside: avoid; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to report</a>
+
+  <header>
+    <p class="eyebrow">Accessibility assessment</p>
+    <h1>TV Show Finder: WCAG 2.2 Test Report</h1>
+    <p>
+      Manual browser spot-check of the generated
+      <a href="A%20seat%20at%20the%20bar.html">TV Show Finder app</a>,
+      using WCAG 2.2 success criteria and W3C Understanding guidance.
+    </p>
+  </header>
+
+  <main id="main-content">
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <div class="summary">
+        <p><strong>Result:</strong> The latest targeted checks address the previously identified page-title, status-message, and target-size issues and confirm reflow at 320px. This is not a complete conformance audit or certification.</p>
+        <p>
+          <strong>Report generated:</strong> December 16, 2026.
+          <strong>Scope:</strong> the local generated HTML app and the corresponding
+          <a href="create_tv_show_app.py">Python generator</a>.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings-heading">
+      <h2 id="findings-heading">Findings</h2>
+      <div class="findings">
+        <article class="finding" aria-labelledby="reflow-heading">
+          <span class="status checked">Passes the tested viewport</span>
+          <h3 id="reflow-heading">1.4.10 Reflow — Level AA</h3>
+          <p>
+            After the visual refresh, a 320px browser viewport measured
+            305px for both the available client width and document scroll width,
+            with no horizontal overflow. This remained true with the show
+            details and an expanded credit list visible.
+          </p>
+          <p><strong>Result:</strong> No reflow issue was observed in this spot-check. Test additional widths and 400% zoom before claiming full conformance.</p>
+          <ul class="refs">
+            <li><a href="https://www.w3.org/TR/WCAG22/#reflow">WCAG 2.2 success criterion 1.4.10</a></li>
+            <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">W3C Understanding Reflow</a></li>
+          </ul>
+        </article>
+
+        <article class="finding" aria-labelledby="title-heading">
+          <span class="status checked">Passes the tested show changes</span>
+          <h3 id="title-heading">2.4.2 Page Titled — Level A</h3>
+          <p>
+            Browser checks searched for <em>The Idol</em> and <em>Frasier</em>.
+            The document title updated to “The Idol | TV Show Finder” and
+            “Frasier | TV Show Finder,” matching the displayed show.
+          </p>
+          <p><strong>Result:</strong> The title is set when show details render. Other show changes and error states should still be checked in a full audit.</p>
+          <ul class="refs">
+            <li><a href="https://www.w3.org/TR/WCAG22/#page-titled">WCAG 2.2 success criterion 2.4.2</a></li>
+            <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">W3C Understanding Page Titled</a></li>
+          </ul>
+        </article>
+
+        <article class="finding" aria-labelledby="status-heading">
+          <span class="status checked">Passes tested error states</span>
+          <h3 id="status-heading">4.1.3 Status Messages — Level AA</h3>
+          <p>
+            Empty-search validation, no-result feedback, and a simulated TVmaze
+            request failure appeared in a red <code>role="alert"</code> message
+            associated with the search field. With localStorage blocked, the
+            save failure used a red, assertive alert beside the recent-search
+            context. The search status remains a polite live region.
+          </p>
+          <p><strong>Result:</strong> Browser checks confirmed these semantics and styles. A screen-reader announcement was not independently tested.</p>
+          <ul class="refs">
+            <li><a href="https://www.w3.org/TR/WCAG22/#status-messages">WCAG 2.2 success criterion 4.1.3</a></li>
+            <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">W3C Understanding Status Messages</a></li>
+          </ul>
+        </article>
+
+        <article class="finding" aria-labelledby="target-heading">
+          <span class="status checked">Passes sampled targets</span>
+          <h3 id="target-heading">2.5.8 Target Size (Minimum) — Level AA</h3>
+          <p>
+            At 320px, browser checks found no visible link or button below
+            24 by 24 CSS pixels. After expanding a cast profile, all 15 sampled
+            TV-credit links were at least 24px high and wide.
+          </p>
+          <p><strong>Result:</strong> The CSS now gives interactive text links a minimum target size. This spot-check does not cover every browser, zoom level, or possible content state.</p>
+          <ul class="refs">
+            <li><a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">WCAG 2.2 success criterion 2.5.8</a></li>
+            <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">W3C Understanding Target Size (Minimum)</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="checks-heading">
+      <h2 id="checks-heading">Additional checks</h2>
+      <div class="panel">
+        <h3>Observed checks with no issue found in the sample</h3>
+        <ul>
+          <li>The search input has an associated label.</li>
+          <li>Sampled buttons had accessible names; cast names are level-three headings and credit groups level-four headings.</li>
+          <li>Sampled images had alternative text.</li>
+          <li>Keyboard focus was visible on the tested disclosure control.</li>
+          <li>Search and lookup errors are rendered in red with an alert role; empty input is marked invalid and receives focus.</li>
+          <li>Sampled text colors in the refreshed palette measured at least 5.22:1 before the decorative bar backdrop was added; contrast over the new layered background has not been comprehensively rechecked.</li>
+        </ul>
+        <h3>Heading structure</h3>
+        <p>
+          Cast names now use level-three headings under the cast section, and
+          credit-group headings use level four. The sampled heading sequence is
+          hierarchical.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="method-heading">
+      <h2 id="method-heading">Method and limitations</h2>
+      <div class="panel">
+        <dl class="evidence">
+          <dt>Browser checks</dt>
+          <dd>Loaded live TVmaze results for Cheers, The Idol, and Frasier; selected an ambiguous Cheers match by keyboard; expanded a cast-credit panel; tested empty, no-result, and failed-request search states; and simulated blocked localStorage.</dd>
+          <dt>Responsive check</dt>
+          <dd>At 320px, document and client widths matched at 305px with show details and an expanded credit list. At 1280px, the page was 1180px wide and the document did not overflow.</dd>
+          <dt>Semantic checks</dt>
+          <dd>Inspected the search label and field description, alert/status semantics, invalid-input focus, heading sequence, minimum target sizes, image alt text, and keyboard activation of a show choice and disclosure.</dd>
+          <dt>Not covered</dt>
+          <dd>Complete keyboard journeys, screen-reader testing, all interactive states, every contrast pair, 400% zoom across all content, alternate browsers and operating systems, and every WCAG 2.2 criterion.</dd>
+        </dl>
+        <p>
+          A passing spot-check is not proof of conformance. Re-test after any
+          fixes with automated checks plus manual keyboard, screen-reader, zoom,
+          and responsive-layout testing.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Assessment references:
+      <a href="https://www.w3.org/TR/WCAG22/">W3C Web Content Accessibility Guidelines (WCAG) 2.2</a>.
+    </p>
+  </footer>
+</body>
+</html>
